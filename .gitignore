@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+events*.jsonl
+gui_settings.json
+.sentinel_webhook
+.huli_na_webhook
+.huli_na_abuseipdb
+.env
+*.db
+*.db-wal
+*.db-shm
+data/ssh_host_key
+build/
+dist/
+demo/*.db
+tmp/
