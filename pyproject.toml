@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huli-na-decoy"
+version = "1.0.0"
+description = "GUI-first SSH and HTTP behavioral decoy with risk scoring and alerting"
+requires-python = ">=3.11"
+dependencies = [
+  "asyncssh==2.24.0",
+  "geoip2==5.3.0",
+  "reportlab==5.0.0",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller==6.22.0", "pypdf==6.15.0", "pdfplumber==0.11.10"]
+
+[project.scripts]
+huli-na = "honeypot_gui:main"
+
+[tool.huli-na]
+privacy = "Passwords and HTTP request bodies are never retained."
+
+[tool.setuptools]
+py-modules = [
+  "enrichment", "honeypot", "honeypot_gui", "report_export",
+  "ssh_protocol", "storage", "threat_analyzer",
+]
